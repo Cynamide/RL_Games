@@ -1,5 +1,8 @@
-# Shaastra 2022
-# RL Games: Vasuki
+# Shaastra 2022 (RL Games: Vasuki)
+
+### Visualisation of trained model:
+
+[VIDEO](https://github.com/user-attachments/assets/6b79bfe3-d50d-48dd-94f9-9bff2f217df0)
 
 ## Description: 
 
@@ -54,9 +57,7 @@ A breief description on the environment is given below:
 - Play `runs = 1000` games against the opponent.
 - The agent with higher number of victories wins the bracket.
 
-### Visualisation of trained model:
 
-[VIDEO](https://github.com/user-attachments/assets/6b79bfe3-d50d-48dd-94f9-9bff2f217df0)
 
 
 
