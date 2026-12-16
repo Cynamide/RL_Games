@@ -4,7 +4,39 @@
 
 [VIDEO](https://github.com/user-attachments/assets/6b79bfe3-d50d-48dd-94f9-9bff2f217df0)
 
-## Description: 
+## What I built
+
+My entry to the Shaastra 2022 RL Games hackathon at IIT Madras, which came second. Two snakes compete on one 8 x 8 board, and I trained a single policy to play both sides.
+
+The organisers supplied the game (`environment.py`), its rules and the images. The game description further down is theirs. My work is in `train.ipynb` and the observation code in `runner.py`:
+
+- **Agent:** a deep Q-network in TensorFlow with experience replay, a target network and epsilon-greedy exploration. I started from a public ConnectX minimax DQN notebook and adapted it to this game.
+- **Observation:** four 8 x 8 channels for empty cells, food and the two snakes, plus the snake's heading and score. The snake channels are swapped for the second player so both see the board from their own side.
+- **Reward shaping:** extra reward for moving towards the nearest food.
+- **Self-play:** the same network chooses the moves for both snakes during training.
+
+## Results
+
+Each model played 1,000 games against random moves under the competition rules:
+
+| Model | Won | Drew | Lost |
+| --- | --- | --- | --- |
+| `model.h5` | 999 | 0 | 1 |
+| `model-more.h5` | 1000 | 0 | 0 |
+
+## Running it
+
+Tested with Python 3.10, TensorFlow 2.15, Gym 0.25.2 and NumPy 1.23. `environment.py` needs NumPy below 1.24.
+
+```bash
+pip install "tensorflow==2.15.*" "gym==0.25.2" "numpy<1.24" nqueens opencv-python matplotlib tqdm
+python runner.py   # plays a game and records it as video
+```
+
+Training is in `train.ipynb`.
+
+## Description from the organisers
+
 
 Are you fed up with friends snakes betraying you? This is your chance to redeem yourself and rise above the rest to crown yourself as the King of the Snakes Vasuki!
 
@@ -56,9 +88,3 @@ A breief description on the environment is given below:
 
 - Play `runs = 1000` games against the opponent.
 - The agent with higher number of victories wins the bracket.
-
-
-
-
-
-
